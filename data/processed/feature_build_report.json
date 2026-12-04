@@ -1,0 +1,37 @@
+{
+  "built_at": "2026-12-04T15:08:17+00:00",
+  "n_pixels": 3493,
+  "n_ndvi_dates": 91,
+  "n_ndmi_dates": 91,
+  "ndvi_dates_without_ndmi": [],
+  "rows": 317863,
+  "missing_fraction": {
+    "ndvi": 0.1192,
+    "ndmi": 0.1192,
+    "rainfall_mm": 0.0,
+    "temperature_c": 0.0,
+    "relative_humidity_pct": 0.0,
+    "ndvi_anomaly_z": 0.1264,
+    "ndmi_anomaly_z": 0.1264
+  },
+  "months_in_period_without_raster": [
+    "2020-06",
+    "2021-09",
+    "2021-10",
+    "2022-04"
+  ],
+  "zero_fill_masked_rows": 644,
+  "zero_fill_masked_by_month": {
+    "2021-07": 1,
+    "2023-03": 1,
+    "2023-10": 1,
+    "2026-10": 18,
+    "2026-11": 623
+  },
+  "non_vegetated_pixels": 103,
+  "min_pixel_median_ndvi": 0.15,
+  "sample_stride": 10,
+  "ndmi_max_days": 45,
+  "min_baseline_years": 3,
+  "weather_months_incomplete": []
+}

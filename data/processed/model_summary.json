@@ -1,0 +1,181 @@
+{
+  "run_at": "2026-12-04T15:12:09+00:00",
+  "algorithm": "IsolationForest (scikit-learn) on standardized pixel-level features",
+  "features": [
+    "ndvi",
+    "ndmi",
+    "ndvi_anomaly_z",
+    "ndmi_anomaly_z"
+  ],
+  "parameters": {
+    "contamination": 0.02,
+    "n_estimators": 300,
+    "random_state": 42
+  },
+  "n_rows_total": 317863,
+  "n_rows_modelled": 269651,
+  "n_excluded_non_vegetated": 9373,
+  "n_excluded_incomplete": 38839,
+  "n_flagged": 5393,
+  "flag_rate": 0.02,
+  "max_month_flag_rate": [
+    "2019-07",
+    0.1416
+  ],
+  "flagged_feature_medians": {
+    "ndvi": 0.35,
+    "ndmi": 0.1,
+    "ndvi_anomaly_z": -3.4387,
+    "ndmi_anomaly_z": -2.5036,
+    "rainfall_mm": 80.98,
+    "temperature_c": 28.3923,
+    "relative_humidity_pct": 73.7984
+  },
+  "unflagged_feature_medians": {
+    "ndvi": 0.52,
+    "ndmi": 0.11,
+    "ndvi_anomaly_z": 0.0776,
+    "ndmi_anomaly_z": 0.0591,
+    "rainfall_mm": 71.3,
+    "temperature_c": 29.0019,
+    "relative_humidity_pct": 70.14
+  },
+  "flagged_low_vs_high_ndvi_z": {
+    "z<0": 3964,
+    "z>=0": 1429
+  },
+  "low_ndvi_rule": {
+    "definition": "ndvi_anomaly_z <= -2 on vegetated pixels",
+    "n_flagged": 19823,
+    "overlap_with_iforest": 3443,
+    "share_of_iforest_flags_with_z_le_-2": 0.6384,
+    "jaccard_with_iforest": 0.1581
+  },
+  "sensitivity": [
+    {
+      "contamination": 0.01,
+      "seed": 0,
+      "n_flagged": 2697,
+      "jaccard_vs_default": 0.5001,
+      "containment_vs_default": 1.0
+    },
+    {
+      "contamination": 0.01,
+      "seed": 1,
+      "n_flagged": 2697,
+      "jaccard_vs_default": 0.4998,
+      "containment_vs_default": 0.9996
+    },
+    {
+      "contamination": 0.01,
+      "seed": 2,
+      "n_flagged": 2697,
+      "jaccard_vs_default": 0.5001,
+      "containment_vs_default": 1.0
+    },
+    {
+      "contamination": 0.02,
+      "seed": 0,
+      "n_flagged": 5393,
+      "jaccard_vs_default": 0.8412,
+      "containment_vs_default": 0.9138
+    },
+    {
+      "contamination": 0.02,
+      "seed": 1,
+      "n_flagged": 5393,
+      "jaccard_vs_default": 0.8422,
+      "containment_vs_default": 0.9143
+    },
+    {
+      "contamination": 0.02,
+      "seed": 2,
+      "n_flagged": 5393,
+      "jaccard_vs_default": 0.8076,
+      "containment_vs_default": 0.8936
+    },
+    {
+      "contamination": 0.05,
+      "seed": 0,
+      "n_flagged": 13483,
+      "jaccard_vs_default": 0.4,
+      "containment_vs_default": 1.0
+    },
+    {
+      "contamination": 0.05,
+      "seed": 1,
+      "n_flagged": 13483,
+      "jaccard_vs_default": 0.4,
+      "containment_vs_default": 1.0
+    },
+    {
+      "contamination": 0.05,
+      "seed": 2,
+      "n_flagged": 13483,
+      "jaccard_vs_default": 0.4,
+      "containment_vs_default": 1.0
+    }
+  ],
+  "seed_stability_jaccard": {
+    "min": 0.8076,
+    "mean": 0.8303333333333333
+  },
+  "ablation_with_weather": {
+    "features": [
+      "ndvi",
+      "ndmi",
+      "ndvi_anomaly_z",
+      "ndmi_anomaly_z",
+      "rainfall_mm",
+      "temperature_c",
+      "relative_humidity_pct"
+    ],
+    "jaccard_vs_default": 0.3488,
+    "max_month_flag_rate": [
+      "2021-11",
+      1.0
+    ],
+    "note": "Weather is identical for all pixels in a month; this variant isolates unusual months."
+  },
+  "ablation_without_z_scores": {
+    "features": [
+      "ndvi",
+      "ndmi"
+    ],
+    "jaccard_vs_default": 0.1516,
+    "max_month_flag_rate": [
+      "2026-11",
+      0.0891
+    ]
+  },
+  "month_level_weather_context": {
+    "spearman_ndvi_z_vs_rain_anomaly_lag0": {
+      "rho": 0.274,
+      "n_months": 91
+    },
+    "spearman_ndvi_z_vs_rain_anomaly_lag1": {
+      "rho": 0.236,
+      "n_months": 87
+    },
+    "spearman_ndmi_z_vs_rain_anomaly_lag0": {
+      "rho": 0.308,
+      "n_months": 91
+    },
+    "spearman_ndmi_z_vs_rain_anomaly_lag1": {
+      "rho": 0.269,
+      "n_months": 87
+    }
+  },
+  "top_months_by_flag_rate": {
+    "2019-07": 0.1416,
+    "2019-06": 0.1383,
+    "2024-12": 0.1128,
+    "2026-11": 0.1004,
+    "2022-11": 0.0691,
+    "2026-10": 0.0648,
+    "2023-12": 0.0583,
+    "2025-03": 0.0489,
+    "2022-10": 0.0421,
+    "2019-05": 0.0415
+  }
+}
