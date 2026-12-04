@@ -20,6 +20,7 @@ STEPS = [
     "build_features",
     "detect_anomalies",
     "make_figures",
+    "export_dashboard_data",
 ]
 
 log = get_logger("pipeline")

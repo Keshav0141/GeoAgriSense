@@ -1,0 +1,22 @@
+{
+  "exported_at": "2026-12-04T15:37:27+00:00",
+  "rows": 317863,
+  "columns": [
+    "date",
+    "month",
+    "pixel_id",
+    "latitude",
+    "longitude",
+    "vegetated",
+    "model_eligible",
+    "ndvi",
+    "ndmi",
+    "ndvi_baseline_mean",
+    "ndvi_anomaly_z",
+    "ndmi_anomaly_z",
+    "rainfall_mm",
+    "anomaly",
+    "anomaly_score",
+    "low_ndvi_rule"
+  ]
+}

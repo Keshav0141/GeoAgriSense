@@ -24,25 +24,31 @@ from src.config import PATHS, SETTINGS  # noqa: E402
 st.set_page_config(page_title="GeoAgriSense", layout="wide")
 
 
+# The committed bundle (written by `src.export_dashboard_data`) lets the app run on a
+# host that has never run the pipeline, e.g. Streamlit Community Cloud.
+BUNDLE = PATHS.data / "dashboard"
+RESULTS = BUNDLE / "anomaly_results.parquet"
+
+
 @st.cache_data(show_spinner="Loading pipeline outputs…")
 def load(version: float) -> tuple[pd.DataFrame, pd.DataFrame, dict, dict, dict]:
-    """`_version` is the results file mtime, so a pipeline re-run invalidates the cache."""
-    pq = PATHS.processed / "anomaly_results.parquet"
-    df = pd.read_parquet(pq) if pq.exists() else pd.read_csv(PATHS.processed / "anomaly_results.csv")
+    """`version` is the bundle's mtime, so a pipeline re-run invalidates the cache."""
+    df = pd.read_parquet(RESULTS)
     for c in ("date", "month"):
         df[c] = pd.to_datetime(df[c])
-    ms = pd.read_csv(PATHS.processed / "monthly_summary.csv", parse_dates=["month"])
-    summary = json.loads((PATHS.processed / "model_summary.json").read_text())
-    report = json.loads((PATHS.processed / "feature_build_report.json").read_text())
-    aoi = json.loads(gpd.read_file(PATHS.raw / "study_area.geojson")[["geometry"]].to_crs(4326).to_json())
+    df["pixel_id"] = df["pixel_id"].astype(str)
+    ms = pd.read_csv(BUNDLE / "monthly_summary.csv", parse_dates=["month"])
+    summary = json.loads((BUNDLE / "model_summary.json").read_text())
+    report = json.loads((BUNDLE / "feature_build_report.json").read_text())
+    aoi = json.loads(gpd.read_file(BUNDLE / "study_area.geojson")[["geometry"]].to_crs(4326).to_json())
     return df, ms, summary, report, aoi
 
 
-if not (PATHS.processed / "anomaly_results.csv").exists():
-    st.error("No pipeline outputs found. Run `python run_pipeline.py` first.")
+if not RESULTS.exists():
+    st.error("No dashboard data found. Run `python run_pipeline.py` (its last step writes data/dashboard/).")
     st.stop()
 
-df, ms, summary, report, aoi = load((PATHS.processed / "model_summary.json").stat().st_mtime)
+df, ms, summary, report, aoi = load(RESULTS.stat().st_mtime)
 months = sorted(df["month"].unique())
 
 # --- Sidebar --------------------------------------------------------------

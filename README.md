@@ -76,6 +76,16 @@ streamlit run dashboard/app.py               # dashboard
 
 Downloads are cached: `download_satellite` skips rasters already in the manifest.
 
+### Deploy the dashboard (Streamlit Community Cloud)
+
+The last pipeline step writes a compact bundle to `data/dashboard/` (about 6 MB, committed to Git), so the hosted app doesn't need to run the pipeline.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. **Create app** → repository `Keshav0141/GeoAgriSense`, branch `main`, main file `dashboard/app.py`.
+3. Under **Advanced settings**, choose Python 3.11 and deploy.
+
+After re-running the pipeline, commit `data/dashboard/` and push; the app redeploys automatically. (Vercel and other serverless hosts can't run Streamlit, which needs a long-running server.)
+
 ### Attaching context to field test records
 
 ```powershell
@@ -118,9 +128,11 @@ GeoAgriSense/
 │   ├── build_features.py       feature table
 │   ├── detect_anomalies.py     model, sensitivity, ablations
 │   ├── make_figures.py         PNG figures + Folium map
+│   ├── export_dashboard_data.py compact bundle for the hosted dashboard
 │   └── integrate_field_samples.py
 ├── dashboard/app.py
 ├── tests/test_features.py
+├── data/dashboard/             committed data bundle for the dashboard
 ├── data/templates/field_samples_template.csv
 ├── docs/                       technical report, data dictionary, proposal
 └── results/figures/            generated figures
