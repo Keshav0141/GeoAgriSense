@@ -76,6 +76,14 @@ streamlit run dashboard/app.py               # dashboard
 
 Downloads are cached: `download_satellite` skips rasters already in the manifest.
 
+### Dashboard
+
+* **Map explorer:** WebGL map of every sampled pixel (NDVI/NDMI or their z-scores, or the anomaly score) on light, street, dark or satellite basemaps. Click a pixel for its 8-year history against its usual range, or box/lasso a region to compare it with the district. Click a row in the flagged table to inspect that pixel.
+* **Trends:** district time series with a range slider, monthly flag rate, a year × month calendar of NDVI anomaly, seasonal cycles by year, and rainfall vs vegetation anomaly. Click a point or bar to jump the whole dashboard to that month.
+* **Compare months:** per-pixel NDVI/NDMI change between any two months, with a map and histogram.
+* **Field samples:** upload a CSV of test records to get the satellite and weather context for each sample (nearest 1 km sample pixel), then download the result.
+* **Model:** stability, sensitivity, the weather-confound ablation, and the flagged-vs-normal decision space.
+
 ### Deploy the dashboard (Streamlit Community Cloud)
 
 The last pipeline step writes a compact bundle to `data/dashboard/` (about 6 MB, committed to Git), so the hosted app doesn't need to run the pipeline.
