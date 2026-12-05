@@ -2,6 +2,10 @@
 
 **Satellite and weather context for agricultural and environmental monitoring: Thanjavur, Tamil Nadu**
 
+[![Open the live dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://geoagrisensegit-hp3ejkj7wbkw4kb33wmpxj.streamlit.app/)
+
+**Live dashboard:** https://geoagrisensegit-hp3ejkj7wbkw4kb33wmpxj.streamlit.app/ (free hosting, so it may take ~30 s to wake up)
+
 GeoAgriSense is an open-data pipeline. It pulls monthly NDVI and NDMI composites from the DiCRA STAC catalogue (NABARD / UNDP) and daily NASA POWER weather. It clips them to the official DiCRA Thanjavur district polygon, builds a pixel × month feature table and flags unusual vegetation behaviour with Isolation Forest. Results appear in static figures and a Streamlit dashboard. A separate module attaches the same environmental context to field diagnostic records (sample ID, GPS, timestamp, result).
 
 > **Scientific scope.** This is exploratory anomaly detection. It does not diagnose crop disease, show contamination, predict yield or establish causation. Flags have no ground truth.
